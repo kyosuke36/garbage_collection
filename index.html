@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ゴミ収集ルート管理システム</title>
+    
+    <!-- Leaflet.js CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- ヘッダー -->
+        <header class="header">
+            <h1>🗑️ ゴミ収集ルート管理</h1>
+            <p class="subtitle">現在地から最寄りのゴミ捨て場を検索</p>
+        </header>
+
+        <!-- コントロールパネル -->
+        <div class="control-panel">
+            <button id="locate-btn" class="btn btn-primary">
+                <span class="btn-icon">📍</span>
+                現在地を取得
+            </button>
+            <div class="status" id="status">
+                位置情報を取得してください
+            </div>
+        </div>
+
+        <!-- マップコンテナ -->
+        <div id="map" class="map-container"></div>
+
+        <!-- 最寄りゴミ捨て場情報 -->
+        <div class="info-panel" id="info-panel">
+            <h2>最寄りのゴミ捨て場</h2>
+            <div class="nearest-list" id="nearest-list">
+                <p class="placeholder">現在地を取得すると、最寄りのゴミ捨て場が表示されます</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet.js -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- ゴミ捨て場データ -->
+    <script src="data/garbage-points.js"></script>
+    
+    <!-- メインアプリ -->
+    <script src="app.js"></script>
+</body>
+</html>
